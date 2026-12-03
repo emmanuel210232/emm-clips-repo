@@ -1,6 +1,6 @@
 {
-  "version": "1.30.1",
-  "notes": "Resumen del directo más largo: ahora puedes pedir resúmenes de ~120, ~150 y ~180 min (para directos de 5 h o más; el resumen nunca pasa del 60 % del directo). Para los más largos conviene usar la IA en la nube. También: la barra de progreso ya aparece cuando el resumen arranca solo después de transcribir. Si algo no te gusta: ⚙️ Configuración → Volver a la versión anterior.",
+  "version": "1.30.2",
+  "notes": "Ahora puedes cambiar tu llave de la IA en la nube cuando venza: en Resumen del directo → Motor de IA → Nube, el cuadro para pegar la llave siempre aparece. Si algo no te gusta: ⚙️ Configuración → Volver a la versión anterior.",
   "files": [
     "server.js",
     "app.js",

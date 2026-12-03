@@ -827,7 +827,9 @@ function syncBestofEngine(){
   const cl=state.cloud||{engine:'local',model:'claude-sonnet-5-5',keySet:false};
   const sel=$('bestofEngine'); if(sel) sel.value = cl.engine==='cloud'?('cloud:'+(cl.model||'claude-sonnet-5-5')):'local';
   const isCloud=cl.engine==='cloud';
-  const keyRow=$('bestofKeyRow'); if(keyRow) keyRow.hidden = !isCloud || cl.keySet; // pide llave solo si nube y no hay
+  // La fila se muestra siempre en nube: si la llave guardada vence hay que poder pegar otra
+  const keyRow=$('bestofKeyRow'); if(keyRow) keyRow.hidden = !isCloud;
+  const keyIn=$('bestofKey'); if(keyIn) keyIn.placeholder = cl.keySet?'Cambiar llave: pega la nueva (sk-ant-…)':'Pega tu API key (sk-ant-…)';
   const st=$('bestofEngineStatus');
   if(st){ if(!isCloud) st.textContent='Gratis, en tu PC (modelo pesado).'; else st.textContent = cl.keySet?('✅ Nube lista · '+(cl.model||'').replace('claude-','')):'⚠️ Pega tu API key para usar la nube.'; }
 }
